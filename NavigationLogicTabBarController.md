@@ -42,7 +42,7 @@ FUNCTION_NAME
 ``
 
 // 以下のメソッドに追加
-``Objective-C
+```Objective-C
 - (BOOL)tabBarController:(UITabBarController *)tabBarController shouldSelectViewController:(UIViewController *)viewController
 
 if (FUNCTION_NAME == viewController.view.tag) {
@@ -54,7 +54,7 @@ if (FUNCTION_NAME == viewController.view.tag) {
 
     return NO;
 }
-``
+```
 
 タブが不変の場合
 ``Objective-C
