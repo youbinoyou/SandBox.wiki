@@ -8,7 +8,7 @@ UINavigationController *function_NameView_;
 @property (nonatomic, readonly) UINavigationController *function_NameView;
 ~~
 
-GlobalBarController.mに以下を追加
+NavigationLogicTabBarController.mに以下を追加
 
 TAG_NUM
 FUNCTION_NAME
