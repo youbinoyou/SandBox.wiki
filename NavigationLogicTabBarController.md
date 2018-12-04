@@ -1,6 +1,7 @@
 NavigationLogicTabBarController.hに以下を追加
 
 内部変数
+
 ``Objective-C
 UINavigationController *function_NameView_;
 ``
