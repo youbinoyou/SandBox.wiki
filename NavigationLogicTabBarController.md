@@ -1,15 +1,14 @@
 NavigationLogicTabBarController.hに以下を追加
 
 内部変数
-
-~~Objective-C
+``Objective-C
 UINavigationController *function_NameView_;
-~~
+``
 
 外部変数
-~~Objective-C
+``Objective-C
 @property (nonatomic, readonly) UINavigationController *function_NameView;
-~~
+``
 
 NavigationLogicTabBarController.mに以下を追加
 
@@ -17,16 +16,16 @@ TAG_NUM
 FUNCTION_NAME
 
 メソッド宣言
-~~Objective-C
+``Objective-C
 - (UINavigationController *)transFunctionName:(NSDictionary *)param;
 @synthesize
 - function_NameView = function_NameView_,
-~~
+``
 
 メソッド本体
 
 状態によってタブの内容が変わる場合
-~~Objective-C
+``Objective-C
 - (UINavigationController *)transFunctionName:(NSDictionary *)param
 {
     if (param[GA_LABEL] && 0 < [param[GA_LABEL] length]) {
@@ -39,10 +38,10 @@ FUNCTION_NAME
     function_NameView_.view.tag = FUNCTION_NAME;
     return function_NameView_;
 }
-~~
+``
 
 // 以下のメソッドに追加
-~~Objective-C
+``Objective-C
 - (BOOL)tabBarController:(UITabBarController *)tabBarController shouldSelectViewController:(UIViewController *)viewController
 
 if (FUNCTION_NAME == viewController.view.tag) {
@@ -54,10 +53,10 @@ if (FUNCTION_NAME == viewController.view.tag) {
 
     return NO;
 }
-~~
+``
 
 タブが不変の場合
-~~Objective-C
+``Objective-C
 - (UINavigationController *)transFunctionName:(NSDictionary *)param
 {
     if (param[GA_LABEL] && 0 < [param[GA_LABEL] length]) {
@@ -80,24 +79,26 @@ if (FUNCTION_NAME == viewController.view.tag) {
 case FUNCTION_NAME:
     [logic transFunctionName:nil];
     break;
-~~
+``
 
 Edit
 Logic.hに以下を追加
 
 メソッド宣言
+``Objective-C
 /**
  * FunctionName画面への遷移
  */
 - (void)transFunctionName:(NSDictionary *)param;
+``
 
 Edit
 Logic.mに以下を追加
 
 状態によってタブの内容が変わる場合
+``Objective-C
 // FunctionNameViewはカード画面等、よく出す画面を想定
 // FunctionNameOnecTimeViewはログイン画面、状態確認画面等、表示が1回限りの画面を想定
-
 - (void)transFunctionName:(NSDictionary *)param
 {
     [getGBController.hogeView popToRootViewControllerAnimated:NO];
@@ -110,7 +111,9 @@ Logic.mに以下を追加
         [vc release];
     }
 }
+``
 タブが不変の場合
+``Objective-C
 - (void)transFunctionName:(NSDictionary *)param
 {
     if (getGBController.function_nameView) {
@@ -124,3 +127,4 @@ Logic.mに以下を追加
         [self initTransWithParam:param dest:[FunctionNameViewController class]];
     }
 }
+``
